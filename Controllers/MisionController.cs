@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using proyectoAPICatalogoW.Dtos;
 using proyectoAPICatalogoW.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +8,7 @@ namespace proyectoAPICatalogoW.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class MisionesController : ControllerBase
 {
     private readonly IMisionService _service;
@@ -21,6 +24,11 @@ public class MisionesController : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<IActionResult> Simular(int id, SimularMisionDto dto)
     {
+        if (User.FindFirstValue("sub") != dto.JugadorId.ToString())
+        {
+            return Forbid();
+        }
+
         try
         {
             var resultado = await _service.SimularMisionAsync(id, dto);

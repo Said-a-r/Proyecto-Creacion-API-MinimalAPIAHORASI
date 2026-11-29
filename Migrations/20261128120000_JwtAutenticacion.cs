@@ -1,9 +1,13 @@
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
+using proyectoAPICatalogoW.Data;
 
 #nullable disable
 
 namespace proyectoAPICatalogoW.Migrations
 {
+    [DbContext(typeof(AppDbContext))]
+    [Migration("20261128120000_JwtAutenticacion")]
     public partial class JwtAutenticacion : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
