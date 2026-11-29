@@ -18,12 +18,13 @@ public class JugadoresController : ControllerBase
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<JugadorDto>> Crear(JugadorCrearDto dto)
     {
         var creado = await _service.CrearAsync(dto);
         
-        if (creado is null) 
-            return BadRequest(new { mensaje = "No se pudo crear el jugador" });
+        if (creado is null)
+            return Conflict(new { mensaje = "Ya existe un jugador con ese correo" });
         return CreatedAtAction(nameof(ObtenerPorId), new { id = creado.Id }, creado);
     }
 

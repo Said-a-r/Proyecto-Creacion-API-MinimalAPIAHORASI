@@ -3,10 +3,13 @@ using proyectoAPICatalogoW.Endpoints;
 using proyectoAPICatalogoW.Data;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
-using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
+using proyectoAPICatalogoW.Configuracion;
+using proyectoAPICatalogoW.Middleware;
+using proyectoAPICatalogoW.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,9 +47,14 @@ builder.Services.AddSingleton<EventoService>();
 builder.Services.AddSingleton<ICifradoService, CifradoService>();
 builder.Services.AddScoped<IJugadorService, JugadorService>();
 builder.Services.AddScoped<IMisionService, MisionService>();
+builder.Services.AddScoped<IPasswordHasher<Jugador>, PasswordHasher<Jugador>>();
+builder.Services.AddSingleton<ITokenService, TokenService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
-var jwtClave = builder.Configuration["Jwt:Clave"]
-    ?? throw new InvalidOperationException("Falta el secreto Jwt:Clave");
+var jwtSeccion = builder.Configuration.GetSection(JwtOpciones.Seccion);
+builder.Services.Configure<JwtOpciones>(jwtSeccion);
+var jwtOpciones = jwtSeccion.Get<JwtOpciones>() ?? new JwtOpciones();
+var jwtClave = jwtOpciones.ObtenerBytesClave();
 
 builder.Services
     .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -56,11 +64,11 @@ builder.Services
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
-            ValidIssuer = builder.Configuration["Jwt:Emisor"],
+            ValidIssuer = jwtOpciones.Emisor,
             ValidateAudience = true,
-            ValidAudience = builder.Configuration["Jwt:Audiencia"],
+            ValidAudience = jwtOpciones.Audiencia,
             ValidateIssuerSigningKey = true,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtClave)),
+            IssuerSigningKey = new SymmetricSecurityKey(jwtClave),
             ValidateLifetime = true,
             ClockSkew = TimeSpan.Zero,
             RoleClaimType = "role",
@@ -70,9 +78,11 @@ builder.Services
 
 builder.Services.AddAuthorization();
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ManejadorGlobalExcepciones>();
 
 var app = builder.Build();
 
+app.UseMiddleware<ContextoPeticionMiddleware>();
 app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
