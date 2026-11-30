@@ -10,3 +10,42 @@
 2026-11-30 00:46:15.171 INF cid=bd8c6aea ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da POST /api/jugadores/1 respondió 405 en 10 ms (usuario 4)
 2026-11-30 00:46:18.067 INF cid=63b6e2de ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da GET /api/jugadores/1 respondió 200 en 189 ms (usuario 4)
 2026-11-30 00:55:05.030 INF cid= ip= ua=[] huella= Application is shutting down...
+2026-11-30 01:03:31.692 INF cid= ip= ua=[] huella= Now listening on: http://localhost:5008
+2026-11-30 01:03:31.727 INF cid= ip= ua=[] huella= Application started. Press Ctrl+C to shut down.
+2026-11-30 01:03:31.728 INF cid= ip= ua=[] huella= Hosting environment: Development
+2026-11-30 01:03:31.728 INF cid= ip= ua=[] huella= Content root path: /home/aiis/Documentos/TecWeb1/proyectoAPICatalogo/proyectoAPICatalogoW
+2026-11-30 01:04:06.995 INF cid=2af1e812 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da GET /api/jugadores/1 respondió 401 en 33 ms (usuario anonimo)
+2026-11-30 01:04:38.092 INF cid=03709b54 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da GET /api/jugadores/1 respondió 200 en 1145 ms (usuario 4)
+2026-11-30 01:08:12.323 ERR cid=cdc60ee4 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da Excepción no controlada en POST /api/auth/login
+System.FormatException: The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding characters.
+   at System.Convert.FromBase64CharPtr(Char* inputPtr, Int32 inputLength)
+   at System.Convert.FromBase64String(String s)
+   at Microsoft.AspNetCore.Identity.PasswordHasher`1.VerifyHashedPassword(TUser user, String hashedPassword, String providedPassword)
+   at proyectoAPICatalogoW.Services.AuthService.LoginAsync(LoginDto dto) in /home/aiis/Documentos/TecWeb1/proyectoAPICatalogo/proyectoAPICatalogoW/Services/AuthService.cs:line 44
+   at proyectoAPICatalogoW.Controllers.AuthController.Login(LoginDto dto) in /home/aiis/Documentos/TecWeb1/proyectoAPICatalogo/proyectoAPICatalogoW/Controllers/AuthController.cs:line 26
+   at lambda_method88(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.RateLimiting.RateLimitingMiddleware.InvokeInternal(HttpContext context, EnableRateLimitingAttribute enableRateLimitingAttribute)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
+2026-11-30 01:08:12.363 INF cid=cdc60ee4 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da POST /api/auth/login respondió 500 en 218 ms (usuario anonimo)
+2026-11-30 01:11:27.830 INF cid=4f3535d7 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da Login correcto para el jugador 5
+2026-11-30 01:11:27.842 INF cid=4f3535d7 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da POST /api/auth/login respondió 200 en 88 ms (usuario anonimo)
+2026-11-30 01:12:23.154 INF cid=dcb4e250 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da GET /api/jugadores/1 respondió 403 en 7 ms (usuario 5)
+2026-11-30 01:13:08.088 INF cid=2e151946 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da GET /api/jugadores/1 respondió 200 en 13 ms (usuario 4)
+2026-11-30 01:15:30.671 INF cid=2318d35d ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da POST /api/personajes respondió 403 en 1 ms (usuario 5)
+2026-11-30 01:16:28.723 INF cid=1a07f1dc ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da Login correcto para el jugador 4
+2026-11-30 01:16:28.724 INF cid=1a07f1dc ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da POST /api/auth/login respondió 200 en 81 ms (usuario anonimo)
+2026-11-30 01:17:26.021 INF cid=ea058933 ip=::1 ua=[PostmanRuntime/2.5.0] huella=4b4fe75932da POST /api/personajes respondió 201 en 12 ms (usuario 4)
+2026-11-30 01:18:03.359 INF cid= ip= ua=[] huella= Application is shutting down...

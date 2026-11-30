@@ -5,8 +5,10 @@ using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
+using System.Threading.RateLimiting;
 using proyectoAPICatalogoW.Configuracion;
 using proyectoAPICatalogoW.Middleware;
 using proyectoAPICatalogoW.Models;
@@ -77,6 +79,32 @@ builder.Services
     });
 
 builder.Services.AddAuthorization();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddPolicy("login", contexto =>
+    {
+        var cliente = contexto.Connection.RemoteIpAddress?.ToString() ?? "desconocido";
+
+        return RateLimitPartition.GetFixedWindowLimiter(cliente, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0
+        });
+    });
+});
+
+var origenesPermitidos = builder.Configuration.GetSection("Cors:Origenes").Get<string[]>() ?? [];
+builder.Services.AddCors(opciones =>
+{
+    opciones.AddPolicy("Catalogo", politica => politica
+        .WithOrigins(origenesPermitidos)
+        .AllowAnyHeader()
+        .AllowAnyMethod());
+});
+
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ManejadorGlobalExcepciones>();
 
@@ -91,6 +119,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors("Catalogo");
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 

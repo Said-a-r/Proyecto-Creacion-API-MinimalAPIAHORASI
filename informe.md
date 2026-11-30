@@ -23,12 +23,12 @@ El login recibe correo y contraseña, verifica una contraseña almacenada con `I
 
 | Prueba | Resultado esperado | Resultado observado |
 | --- | --- | --- |
-| Perfil sin token | `401 Unauthorized` | **Pendiente de anotar** |
-| Perfil propio con token de jugador | `200 OK` | **Pendiente de anotar** |
-| Perfil ajeno con token de jugador | `403 Forbidden` | **Pendiente de anotar** |
-| Perfil ajeno con token de administrador | `200 OK` | **Pendiente de anotar** |
-| Escritura del catálogo con token de jugador | `403 Forbidden` | **Pendiente de anotar** |
-| Escritura del catálogo con token de administrador | Respuesta propia de la operación | **Pendiente de anotar** |
+| Perfil sin token | `401 Unauthorized` | [01:04:06 INF] GET /api/jugadores/1 respondió 401 en 33 ms (usuario anonimo) |
+| Perfil propio con token de jugador | `200 OK` | [01:04:38 INF] GET /api/jugadores/1 respondió 200 en 1145 ms (usuario 4) |
+| Perfil ajeno con token de jugador | `403 Forbidden` | [01:12:23 INF] GET /api/jugadores/1 respondió 403 en 7 ms (usuario 5) |
+| Perfil ajeno con token de administrador | `200 OK` | 01:13:08 INF] GET /api/jugadores/1 respondió 200 en 13 ms (usuario 4) |
+| Escritura del catálogo con token de jugador | `403 Forbidden` | [01:15:30 INF] POST /api/personajes respondió 403 en 1 ms (usuario 5) |
+| Escritura del catálogo con token de administrador | Respuesta propia de la operación | [01:17:26 INF] POST /api/personajes respondió 201 en 12 ms (usuario 4) |
 
 ## 4. Logs y manejo de errores
 
