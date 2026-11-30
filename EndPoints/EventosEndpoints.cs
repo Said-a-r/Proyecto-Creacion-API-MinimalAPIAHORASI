@@ -1,5 +1,6 @@
 using proyectoAPICatalogoW.Models;
 using proyectoAPICatalogoW.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace proyectoAPICatalogoW.Endpoints;
 
@@ -51,7 +52,8 @@ public static class EventosEndpoints
         .WithName("CrearEvento")
         .WithSummary("Crea un nuevo evento")
         .Produces<Evento>(201)
-        .Produces(400);
+        .Produces(400)
+        .RequireAuthorization(new AuthorizeAttribute { Roles = "Administrador" });
 
 
         group.MapPut("/{id:int}", (int id, Evento evento, EventoService service) =>
@@ -76,7 +78,8 @@ public static class EventosEndpoints
         .WithSummary("Actualiza un evento existente")
         .Produces<Evento>(200)
         .Produces(400)
-        .Produces(404);
+        .Produces(404)
+        .RequireAuthorization(new AuthorizeAttribute { Roles = "Administrador" });
 
         group.MapGet("/{id:int}/mvp", (int id, EventoService service) =>
         {
@@ -108,6 +111,7 @@ public static class EventosEndpoints
         .WithName("SimularBatalla")
         .WithSummary("Simula una batalla entre los participantes de un evento")
         .Produces(200)
-        .Produces(400);
+        .Produces(400)
+        .RequireAuthorization(new AuthorizeAttribute { Roles = "Administrador" });
     }
 }

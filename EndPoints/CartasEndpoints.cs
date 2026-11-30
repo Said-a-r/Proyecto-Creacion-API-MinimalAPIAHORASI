@@ -1,5 +1,6 @@
 using proyectoAPICatalogoW.Models;
 using proyectoAPICatalogoW.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace proyectoAPICatalogoW.Endpoints;
 
@@ -47,7 +48,8 @@ public static class CartasEndpoints
         .WithName("CrearCarta")
         .WithSummary("Crea una nueva carta")
         .Produces<CardPersonaje>(201)
-        .Produces(400);
+        .Produces(400)
+        .RequireAuthorization(new AuthorizeAttribute { Roles = "Administrador" });
 
         
         group.MapPut("{id:int}", (int id, CardPersonaje carta, CartaService service) =>
@@ -64,7 +66,8 @@ public static class CartasEndpoints
         .WithName("ActualizarCarta")
         .WithSummary("Actualiza una carta existente")
         .Produces<CardPersonaje>(200)
-        .Produces(404);
+        .Produces(404)
+        .RequireAuthorization(new AuthorizeAttribute { Roles = "Administrador" });
 
         
 

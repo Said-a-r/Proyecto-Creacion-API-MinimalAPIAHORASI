@@ -22,8 +22,11 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Jugador>(e =>
         {
             e.Property(j => j.Nombre).IsRequired().HasMaxLength(100);
+            e.Property(j => j.Email).IsRequired().HasMaxLength(150);
+            e.HasIndex(j => j.Email).IsUnique();
             e.Property(j => j.PuntajeCifrado).IsRequired(); 
             e.Property(j => j.PasswordHash).IsRequired();
+            e.Property(j => j.Rol).IsRequired().HasMaxLength(30);
         });
 
         modelBuilder.Entity<Mision>(e =>

@@ -1,5 +1,6 @@
 using proyectoAPICatalogoW.Models;
 using proyectoAPICatalogoW.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace proyectoAPICatalogoW.Endpoints;
 
@@ -51,7 +52,8 @@ public static class PersonajesEndpoints
         .WithName("CrearPersonaje")
         .WithSummary("Crea un nuevo personaje")
         .Produces<Personaje>(201)
-        .Produces(400);
+        .Produces(400)
+        .RequireAuthorization(new AuthorizeAttribute { Roles = "Administrador" });
 
         group.MapPut("/{id:int}", (int id, Personaje personaje, PersonajeService service) =>
         {
@@ -67,7 +69,8 @@ public static class PersonajesEndpoints
         .WithName("ActualizarPersonaje")
         .WithSummary("Actualiza un personaje existente")
         .Produces<Personaje>(200)
-        .Produces(404);
+        .Produces(404)
+        .RequireAuthorization(new AuthorizeAttribute { Roles = "Administrador" });
 
         group.MapDelete("/{id:int}", (int id, PersonajeService service) =>
         {
@@ -83,7 +86,8 @@ public static class PersonajesEndpoints
         .WithName("EliminarPersonaje")
         .WithSummary("Elimina un personaje por su ID")
         .Produces(204)
-        .Produces(404);
+        .Produces(404)
+        .RequireAuthorization(new AuthorizeAttribute { Roles = "Administrador" });
 
         group.MapGet("/{id:int}/eventos", (int id, EventoService eventoService) =>
         {

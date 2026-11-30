@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using proyectoAPICatalogoW.Dtos;
 using proyectoAPICatalogoW.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +8,7 @@ namespace proyectoAPICatalogoW.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class JugadoresController : ControllerBase
 {
     private readonly IJugadorService _service;
@@ -16,14 +19,16 @@ public class JugadoresController : ControllerBase
     }
 
     [HttpPost]
+    [AllowAnonymous]
     [ProducesResponseType(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<JugadorDto>> Crear(JugadorCrearDto dto)
     {
         var creado = await _service.CrearAsync(dto);
         
-        if (creado is null) 
-            return BadRequest(new { mensaje = "No se pudo crear el jugador" });
+        if (creado is null)
+            return Conflict(new { mensaje = "Ya existe un jugador con ese correo" });
         return CreatedAtAction(nameof(ObtenerPorId), new { id = creado.Id }, creado);
     }
 
@@ -32,6 +37,12 @@ public class JugadoresController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<JugadorDto>> ObtenerPorId(int id)
     {
+        var esElMismo = User.FindFirstValue("sub") == id.ToString();
+        if (!esElMismo && !User.IsInRole("Administrador"))
+        {
+            return Forbid();
+        }
+
         var jugador = await _service.ObtenerPorIdAsync(id);
         
         if (jugador is null) 

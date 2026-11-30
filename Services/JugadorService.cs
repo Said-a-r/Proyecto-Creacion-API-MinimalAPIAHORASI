@@ -1,6 +1,7 @@
 using proyectoAPICatalogoW.Data;
 using proyectoAPICatalogoW.Dtos;
 using proyectoAPICatalogoW.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace proyectoAPICatalogoW.Services;
@@ -9,20 +10,29 @@ public class JugadorService : IJugadorService
 {
     private readonly AppDbContext _db;
     private readonly ICifradoService _cifrado;
+    private readonly IPasswordHasher<Jugador> _hasher;
 
-    public JugadorService(AppDbContext db, ICifradoService cifrado)
+    public JugadorService(AppDbContext db, ICifradoService cifrado, IPasswordHasher<Jugador> hasher)
     {
         _db = db;
         _cifrado = cifrado;
+        _hasher = hasher;
     }
 
     public async Task<JugadorDto?> CrearAsync(JugadorCrearDto dto)
     {
+        var email = dto.Email.Trim().ToLowerInvariant();
+        if (await _db.Jugadores.AnyAsync(j => j.Email == email))
+        {
+            return null;
+        }
+
         var jugador = new Jugador { 
             Nombre = dto.Nombre,
-            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
+            Email = email,
             PuntajeCifrado = _cifrado.Cifrar("0")
         };
+        jugador.PasswordHash = _hasher.HashPassword(jugador, dto.Password);
         
         _db.Jugadores.Add(jugador);
         await _db.SaveChangesAsync();
@@ -58,6 +68,8 @@ public class JugadorService : IJugadorService
         {
             Id = jugador.Id,
             Nombre = jugador.Nombre,
+            Email = jugador.Email,
+            Rol = jugador.Rol,
             Puntaje = puntajeDescifrado,
             Cartas = jugador.Cartas
         };

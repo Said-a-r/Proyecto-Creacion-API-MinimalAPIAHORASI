@@ -1,0 +1,17 @@
+2026-11-24 19:48:39.474 INF cid= ip= ua=[] huella= Now listening on: http://localhost:5008
+2026-11-24 19:48:39.589 INF cid= ip= ua=[] huella= Application started. Press Ctrl+C to shut down.
+2026-11-24 19:48:39.590 INF cid= ip= ua=[] huella= Hosting environment: Development
+2026-11-24 19:48:39.590 INF cid= ip= ua=[] huella= Content root path: /home/aiis/Documentos/TecWeb1/proyectoAPICatalogo/proyectoAPICatalogoW
+2026-11-24 19:48:44.688 INF cid=7580ac0a ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET / respondió 404 en 109 ms (usuario anonimo)
+2026-11-24 19:48:54.184 INF cid=421def98 ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET / respondió 404 en 5 ms (usuario anonimo)
+2026-11-24 19:49:00.428 INF cid=23f0de2d ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /swagger/index.html respondió 304 en 118 ms (usuario anonimo)
+2026-11-24 19:49:00.496 INF cid=07928f2e ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /swagger/index.js respondió 304 en 0 ms (usuario anonimo)
+2026-11-24 19:49:00.502 INF cid=45cd0aeb ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /swagger/swagger-ui.css respondió 304 en 7 ms (usuario anonimo)
+2026-11-24 19:49:00.502 INF cid=7cf6943f ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /swagger/index.css respondió 304 en 6 ms (usuario anonimo)
+2026-11-24 19:49:00.534 INF cid=fd490104 ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /swagger/swagger-ui-bundle.js respondió 200 en 40 ms (usuario anonimo)
+2026-11-24 19:49:00.534 INF cid=7166a552 ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /swagger/swagger-ui-standalone-preset.js respondió 200 en 39 ms (usuario anonimo)
+2026-11-24 19:49:00.975 INF cid=882366f0 ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /swagger/favicon-32x32.png respondió 304 en 0 ms (usuario anonimo)
+2026-11-24 19:49:01.291 INF cid=e4339878 ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /swagger/v1/swagger.json respondió 200 en 340 ms (usuario anonimo)
+2026-11-24 19:50:06.520 INF cid=da76784d ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /api/cartas respondió 200 en 34 ms (usuario anonimo)
+2026-11-24 19:52:10.692 INF cid=12512bdd ip=::1 ua=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36] huella=6792274386d4 GET /api/Jugadores/1 respondió 200 en 3234 ms (usuario anonimo)
+2026-11-24 20:36:52.837 INF cid= ip= ua=[] huella= Application is shutting down...
