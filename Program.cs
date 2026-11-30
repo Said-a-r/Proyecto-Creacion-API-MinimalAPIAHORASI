@@ -21,9 +21,13 @@ builder.Host.UseSerilog((contexto, configuracion) => configuracion
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Falta la cadena de conexión DefaultConnection");
+var versionMySql = Version.Parse(builder.Configuration["MySql:Version"] ?? "8.4.0");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+    options.UseMySql(
+        connectionString,
+        new MySqlServerVersion(versionMySql),
+        mySqlOptions => mySqlOptions.EnableRetryOnFailure()));
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -79,6 +83,7 @@ builder.Services
     });
 
 builder.Services.AddAuthorization();
+builder.Services.AddHealthChecks();
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -110,6 +115,39 @@ builder.Services.AddExceptionHandler<ManejadorGlobalExcepciones>();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync();
+
+    if (!await db.Jugadores.AnyAsync())
+    {
+        var adminEmail = app.Configuration["Admin:Email"];
+        var adminPassword = app.Configuration["Admin:Password"];
+
+        if (!string.IsNullOrWhiteSpace(adminEmail) && !string.IsNullOrWhiteSpace(adminPassword))
+        {
+            var cifrado = scope.ServiceProvider.GetRequiredService<ICifradoService>();
+            var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<Jugador>>();
+            var admin = new Jugador
+            {
+                Nombre = "Administrador",
+                Email = adminEmail.Trim().ToLowerInvariant(),
+                Rol = "Administrador",
+                PuntajeCifrado = cifrado.Cifrar("0")
+            };
+            admin.PasswordHash = hasher.HashPassword(admin, adminPassword);
+            db.Jugadores.Add(admin);
+            await db.SaveChangesAsync();
+            app.Logger.LogInformation("Se creó el jugador administrador inicial");
+        }
+        else
+        {
+            app.Logger.LogWarning("No hay jugadores y faltan Admin:Email / Admin:Password para crear el primer administrador");
+        }
+    }
+}
+
 app.UseMiddleware<ContextoPeticionMiddleware>();
 app.UseExceptionHandler();
 
@@ -131,5 +169,6 @@ var api = app.MapGroup("/api");
 api.MapPersonajesEndpoints();
 api.MapCartasEndpoints();
 api.MapEventosEndpoints();
+app.MapHealthChecks("/health").DisableRateLimiting();
 
 app.Run();
